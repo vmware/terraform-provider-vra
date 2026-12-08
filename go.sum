@@ -314,8 +314,8 @@ github.com/vmihailenco/msgpack/v5 v5.4.1 h1:cQriyiUvjTwOHg8QZaPihLWeRAAVoCpE00IU
 github.com/vmihailenco/msgpack/v5 v5.4.1/go.mod h1:GaZTsDaehaPpQVyxrf5mtQlH+pc21PIudVV/E3rRQok=
 github.com/vmihailenco/tagparser/v2 v2.0.0 h1:y09buUbR+b5aycVFQs/g70pqKVZNBmxwAhO7/IwNM9g=
 github.com/vmihailenco/tagparser/v2 v2.0.0/go.mod h1:Wri+At7QHww0WTrCBeu4J6bNtoV6mEfg5OIWRZA9qds=
-github.com/vmware/vra-sdk-go v0.6.6 h1:HMf+cLiP4+dtHg9SRKIPWhVbbyIcqrL/LwNF3yBjXi0=
-github.com/vmware/vra-sdk-go v0.6.6/go.mod h1:99SQHhSP8rrZpwE1s0iJr1dH7gpTi6RyD9mpTaEz+p4=
+github.com/vmware/vra-sdk-go v0.7.0 h1:bqR7do5hWL4nbJe9wxp+mTXTKuhLoL+0CEgVr/qXu7E=
+github.com/vmware/vra-sdk-go v0.7.0/go.mod h1:99SQHhSP8rrZpwE1s0iJr1dH7gpTi6RyD9mpTaEz+p4=
 github.com/xanzy/ssh-agent v0.3.3 h1:+/15pJfg/RsTxqYcX6fHqOXZwwMP+2VyYWJeWM2qQFM=
 github.com/xanzy/ssh-agent v0.3.3/go.mod h1:6dzNDKs0J9rVPHPhaGCukekBHKqfl+L3KghI1Bc68Uw=
 github.com/xdg-go/pbkdf2 v1.0.0/go.mod h1:jrpuAogTd400dnrH08LKmI/xc1MbPOebTwRqcT5RDeI=
