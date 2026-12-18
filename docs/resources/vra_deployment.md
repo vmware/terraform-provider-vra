@@ -103,6 +103,8 @@ resource "vra_deployment" "this" {
 
 * `reason` - (Optional) Reason for requesting/updating a blueprint.
 
+* `validate_external_form` - (Optional) Flag to indicate whether to run the external validations (Orchestrator actions) of the custom form of the catalog item before the deployment is created or updated with `catalog_item_id`. Defaults to `false`. The validation fails the operation with the message returned by the action, and no request is made. The validation is skipped, and the operation proceeds, if the catalog item has no custom form or external validations, if the user cannot read the form, or if the form service returns an error. The form is evaluated with the configured `inputs`, the current inputs of the deployment (update only) and the default values of the form. The extra form inputs that the UI provides are also available: `_projectId`, `projectId`, `_projectName`, `projectName`, `_catalogItemName`, `_contentSourceType` and `_isUpdateAction`. The inputs `_requestedBy`, `_currentOrgId` and `_currentOrgName`, and defaults or values that the UI calculates when it renders the form, are not supported. A parameter of an external validation that has no value is not sent, and the action is called without it. The user needs access to the form (for example, the Service Broker viewer or Cloud Assembly viewer role).
+
 ## Attribute Reference
 
 * `created_at` - Date when the entity was created. The date is in ISO 6801 and UTC.

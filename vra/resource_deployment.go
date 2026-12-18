@@ -179,6 +179,12 @@ func resourceDeployment() *schema.Resource {
 				Computed:    true,
 				Description: "The status of the deployment with respect to its life cycle operations.",
 			},
+			"validate_external_form": {
+				Type:        schema.TypeBool,
+				Optional:    true,
+				Default:     false,
+				Description: "Flag to indicate whether to run the external validations of the custom form of the catalog item before creating or updating the deployment with `catalog_item_id`.",
+			},
 		},
 
 		Timeouts: &schema.ResourceTimeout{
@@ -255,6 +261,20 @@ func resourceDeploymentCreate(ctx context.Context, d *schema.ResourceData, m int
 
 		if v, ok := d.GetOk("reason"); ok {
 			catalogItemRequest.Reason = v.(string)
+		}
+
+		if d.Get("validate_external_form").(bool) {
+			err = validateExternalForm(ctx, apiClient, externalFormValidationRequest{
+				CatalogItemID:      catalogItemID,
+				CatalogItemVersion: catalogItemVersion,
+				ProjectID:          projectID,
+				DeploymentName:     deploymentName,
+				Reason:             catalogItemRequest.Reason,
+				Inputs:             inputs,
+			})
+			if err != nil {
+				return diag.FromErr(err)
+			}
 		}
 
 		log.Printf("[DEBUG] Create deployment: %#v", catalogItemRequest)
@@ -969,6 +989,28 @@ func runDeploymentUpdateAction(ctx context.Context, d *schema.ResourceData, apiC
 	}
 
 	reason := "Updated deployment inputs from vRA provider for Terraform."
+
+	if catalogItemID != "" && d.Get("validate_external_form").(bool) {
+		catalogItemVersion := ""
+		if v, ok := d.GetOk("catalog_item_version"); ok {
+			catalogItemVersion = v.(string)
+		}
+
+		err = validateExternalForm(ctx, apiClient, externalFormValidationRequest{
+			CatalogItemID:      catalogItemID,
+			CatalogItemVersion: catalogItemVersion,
+			ProjectID:          d.Get("project_id").(string),
+			DeploymentName:     d.Get("name").(string),
+			Reason:             reason,
+			Inputs:             inputs,
+			CurrentInputs:      getDeploymentInputs(apiClient, deploymentUUID),
+			IsUpdate:           true,
+		})
+		if err != nil {
+			return err
+		}
+	}
+
 	err = runAction(ctx, d, apiClient, deploymentUUID, actionID, inputs, reason)
 	if err != nil {
 		return err
